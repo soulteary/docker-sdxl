@@ -70,3 +70,12 @@ soulteary/sdxl:all-xformers
 - Apple ML Stable Diffusion: https://github.com/soulteary/ml-stable-diffusion
 - Taiyi Stable Diffusion: https://github.com/soulteary/docker-stable-diffusion-taiyi
 
+## Offline CPU verification
+
+Install the CPU builds of torch 2.16.0 and torchvision 0.29.2 with Python
+3.13, then run `python -m pip install -r requirements.txt` and
+`HF_HUB_OFFLINE=1 GRADIO_ANALYTICS_ENABLED=False python smoke.py`.
+
+The smoke check exercises the standard, refiner and reduced-memory callback paths with lightweight pipeline substitutes. No pretrained weights are downloaded. The GPU recipes use
+the PyTorch 2.16.0 CUDA 13.2 runtime. Check driver compatibility before
+running them. Source releases do not publish container images.

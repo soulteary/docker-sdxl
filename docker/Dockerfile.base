@@ -1,4 +1,9 @@
-FROM nvcr.io/nvidia/pytorch:23.07-py3
-RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-RUN pip install accelerate transformers diffusers gradio ftfy invisible_watermark
+FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-runtime
+RUN python -m pip install --no-cache-dir \
+    "diffusers==0.44.0" \
+    "transformers==5.27.1" \
+    "accelerate==1.16.0" \
+    "gradio==6.34.0" \
+    "ftfy==6.3.1" \
+    "invisible-watermark==0.2.0"
 WORKDIR /app

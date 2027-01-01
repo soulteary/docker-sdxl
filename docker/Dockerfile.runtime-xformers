@@ -1,5 +1,4 @@
 FROM soulteary/sdxl:base
-RUN pip install modin[all] xformers
-RUN pip uninstall transformer-engine -y
+RUN python -m pip install --no-cache-dir xformers==0.0.36
 WORKDIR /app
 COPY src/with-xformers/*.py ./

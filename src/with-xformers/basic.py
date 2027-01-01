@@ -31,7 +31,7 @@ def imagine(prompt, negative_prompt, width, height, scale, steps, seed):
         output_type="pil",
     ).images[0]
 
-gr.Interface(
+demo = gr.Interface(
     fn=imagine,
     inputs=[
         gr.Textbox(label="prompt"),
@@ -43,7 +43,7 @@ gr.Interface(
         gr.Slider(minimum=1, step=1, maximum=999999999999999999, randomize=True, label="Seed"),
     ],
     outputs=["image"],
-    allow_flagging="never",
+    flagging_mode="never",
     title="Stable Diffusion XL 1.0",
     description="<p style='text-align: center'>Gradio Demo for SDXL 1.0. You just need to enter the prompt in the text box and click generate. If you want to try some advanced usage, you can click example, and then click the generate button.</p> <p style='text-align: center'>source code: <a href='https://github.com/soulteary/docker-sdxl' target='_blank'>soulteary/docker-sdxl</a></p>",
     article="<p style='text-align: center'>written by: <a href='https://github.com/soulteary/' target='_blank'>@soulteary</a></p>",
@@ -59,4 +59,6 @@ gr.Interface(
             768, 768, 10, 50, 752032368735083500,
         ],
     ],
-).launch(server_name="0.0.0.0")
+)
+if __name__ == "__main__":
+    demo.launch(server_name="0.0.0.0")
